@@ -1,0 +1,53 @@
+/* 프롤로그 웹툰 버전의 모양입니다. 밤의 남색 바탕에 서리빛 글자.
+   ✏️ 색은 바로 아래 :root 의 색 코드(#…)를 바꾸면 전체가 함께 바뀝니다. */
+:root{color-scheme:dark;--bg:#0b1119;--ink:#e6edf5;--soft:#93a6bb;--frost:#8cc0ff;--panel:#121c28;--line:#24344a;--bubble:#f4f7fb;--bubble-ink:#121a24;--heat:#ff7a45}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+
+/* 위쪽 막대 */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(11,17,25,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:14px}
+.bar a{text-decoration:none;color:var(--soft);white-space:nowrap;padding:6px 2px}
+.bar a:hover{color:var(--ink)}
+.bar .name{font-family:"Gowun Batang",serif;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .switch{color:var(--frost)}
+
+/* 세로 띠: 그림과 글이 한 줄로 내려감 */
+.strip{max-width:720px;margin:0 auto;padding:0 0 40px}
+.loading{padding:80px 16px;text-align:center;color:var(--soft)}
+.scene{padding-top:56px}
+.scene:first-child{padding-top:0}
+.panel{display:block;width:100%;height:auto;background:var(--panel)}
+
+/* 그림이 아직 없을 때의 자리 */
+.todo{aspect-ratio:1/1;display:grid;place-content:center;gap:10px;padding:32px;text-align:center;background:repeating-linear-gradient(135deg,#111a26 0 14px,#0f1722 14px 28px);border-block:1px dashed #33475f}
+.todo b{font:700 13px "Noto Sans KR",sans-serif;color:var(--frost);letter-spacing:.02em}
+.todo span{font-family:"Gowun Batang",serif;font-size:18px;color:#c3d0de;max-width:30em;line-height:1.6}
+
+/* 글 */
+.lines{display:grid;gap:22px;padding:28px max(20px,5vw) 0}
+.caption{justify-self:start;font-size:14px;font-weight:500;color:#dfe9f5;border:1px solid #3a5372;background:#0f1a28;padding:6px 12px}
+.narration{font-family:"Gowun Batang",serif;font-size:19px;text-align:center;color:#cdd8e4;padding:6px 0}
+.say,.sound,.think{max-width:86%;display:grid;gap:4px}
+.who{font-size:12px;font-weight:700;color:var(--soft);padding-left:4px}
+.say .txt{background:var(--bubble);color:var(--bubble-ink);border-radius:18px;padding:12px 16px;font-size:17px;position:relative}
+.say.me{justify-self:end}
+.say.me .who{text-align:right;padding-right:4px;color:var(--frost)}
+.say.me .txt{background:#dcebff;font-family:"Gowun Batang",serif;font-size:18px}
+.sound .txt{background:#121c28;border-left:3px solid #4b6a8f;padding:10px 14px;font-size:15px;color:#d5dfea}
+.sound.far .txt{border-left-color:#7c8a99;color:#bcc7d3}
+.think{justify-self:end;text-align:right}
+.think .txt{font-family:"Gowun Batang",serif;font-size:19px;color:#a9cdfc;padding:4px 6px}
+
+/* 끝 */
+.end{max-width:720px;margin:0 auto;padding:56px max(20px,5vw) calc(64px + env(safe-area-inset-bottom,0px));text-align:center;display:grid;gap:18px;justify-items:center;border-top:1px solid var(--line)}
+.end-line{font-family:"Gowun Batang",serif;font-size:22px;margin:0}
+.end-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid #3a5372;text-decoration:none;font-weight:500}
+.btn:hover{border-color:var(--frost)}
+.btn.primary{background:#eef3f8;color:#0e1620;border-color:#eef3f8;font-weight:700}
+.btn.soon{background:transparent;color:var(--soft);border-color:#3a5372;cursor:default}
+.btn:focus-visible,.bar a:focus-visible{outline:3px solid var(--heat);outline-offset:3px}
+@media(max-width:480px){.narration,.think .txt{font-size:18px}.say .txt{font-size:16px}}

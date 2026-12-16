@@ -1,0 +1,58 @@
+/* 프롤로그 비주얼노벨 버전의 모양입니다.
+   ✏️ 색은 :root 의 색 코드, 대사 상자 높이는 --box-h, 글자 크기는 .text 에서 바꿉니다. */
+:root{color-scheme:dark;--bg:#070b11;--ink:#e8eef5;--soft:#93a6bb;--frost:#8cc0ff;--line:#2a3d55;--heat:#ff7a45;--box-h:clamp(170px,30vh,240px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+
+.stage{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:pointer}
+
+/* 배경: 같은 그림을 흐리게 깔아 빈 곳을 채움 */
+.blur{position:absolute;inset:-40px;background:#0b1119 center/cover no-repeat;filter:blur(28px) brightness(.42) saturate(.8);transition:background-image .6s}
+.view{position:absolute;left:0;right:0;top:calc(44px + env(safe-area-inset-top,0px));bottom:var(--box-h)}
+.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s ease}
+.pic.on{opacity:1}
+.todo{position:absolute;inset:12px max(16px,4vw);display:grid;place-content:center;gap:10px;text-align:center;padding:24px;background:repeating-linear-gradient(135deg,rgba(17,26,38,.9) 0 14px,rgba(15,23,34,.9) 14px 28px);border:1px dashed #3a5372}
+.todo b{font-size:13px;color:var(--frost)}
+.todo span{font-family:"Gowun Batang",serif;font-size:18px;color:#c3d0de;max-width:28em;margin-inline:auto}
+
+/* 위쪽 막대 */
+.bar{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(7,11,17,.85),rgba(7,11,17,0));font-size:14px;cursor:default}
+.bar a,.bar button{color:var(--soft);text-decoration:none;white-space:nowrap;padding:6px 4px}
+.bar a:hover,.bar button:hover{color:var(--ink)}
+.where{font-family:"Gowun Batang",serif;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.count{font-family:"Noto Sans KR",sans-serif;font-weight:400;color:var(--soft);font-size:12px;margin-left:6px}
+.tools{display:flex;gap:10px}
+#btnAuto[aria-pressed=true]{color:var(--frost)}
+
+/* 대사 상자 */
+.box{position:absolute;left:0;right:0;bottom:0;height:var(--box-h);z-index:2;background:linear-gradient(rgba(9,14,22,.82),rgba(9,14,22,.95));border-top:1px solid var(--line);padding:16px max(20px,6vw) calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-rows:auto 1fr auto;max-width:none}
+.box>*{width:100%;max-width:880px;margin-inline:auto}
+.who{min-height:24px;font-weight:700;font-size:15px;color:var(--frost)}
+.who:empty{visibility:hidden}
+.text{margin:4px 0 0;font-family:"Gowun Batang",serif;font-size:clamp(18px,2.2vw,22px);line-height:1.75;color:var(--ink);overflow:auto}
+.k-narration .text{color:#cdd8e4}
+.k-think .text{color:#a9cdfc}
+.k-sound .text{color:#d5dfea;font-family:"Noto Sans KR",sans-serif;font-size:clamp(16px,1.9vw,19px)}
+.k-sound .who{color:#b7c4d2}
+.k-caption .text{display:inline-block;justify-self:start;font-family:"Noto Sans KR",sans-serif;font-size:16px;border:1px solid #3a5372;background:#0f1a28;padding:4px 12px;width:auto}
+.hint{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#61748a}
+.hint button{color:var(--soft);padding:8px 6px;font-size:14px}
+.hint button:hover{color:var(--ink)}
+.hint button:disabled{opacity:.3;cursor:default}
+.caret{display:inline-block;width:.5em;color:var(--frost);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* 끝 화면 */
+.end{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:rgba(7,11,17,.82);cursor:default}
+.end-line{font-family:"Gowun Batang",serif;font-size:24px;margin:0}
+.end-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid #3a5372;text-decoration:none;font-weight:500}
+.btn:hover{border-color:var(--frost)}
+.btn.primary{background:#eef3f8;color:#0e1620;border-color:#eef3f8;font-weight:700}
+.btn.soon{background:transparent;color:var(--soft);cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--heat);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.pic,.blur{transition:none}.caret{animation:none}}

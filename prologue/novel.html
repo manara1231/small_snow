@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소설 프롤로그 · 비주얼노벨</title>
+<meta name="description" content="겨울 정령 '소설' 캐릭터챗의 프롤로그를 한 장면씩 넘겨 보는 비주얼노벨 버전.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- 모양은 novel.css, 대본은 scenes.js, 움직임은 novel.js 에 있습니다 -->
+<link rel="stylesheet" href="novel.css">
+</head>
+<body>
+<div class="stage" id="stage">
+  <!-- 배경: 흐린 바탕 + 그림 -->
+  <div class="blur" id="blur"></div>
+  <div class="view" id="view">
+    <img class="pic" id="picA" alt="">
+    <img class="pic" id="picB" alt="">
+    <div class="todo" id="todo" hidden><b id="todoTitle"></b><span id="todoText"></span></div>
+  </div>
+
+  <!-- 위쪽 막대 -->
+  <header class="bar">
+    <a class="back" href="../index.html">← 소개로</a>
+    <span class="where"><span id="sceneName"></span> <span class="count" id="count"></span></span>
+    <nav class="tools">
+      <button type="button" id="btnAuto" aria-pressed="false">자동</button>
+      <a href="webtoon.html">웹툰으로</a>
+    </nav>
+  </header>
+
+  <!-- 대사 상자 -->
+  <section class="box" id="box" aria-live="polite">
+    <div class="who" id="who"></div>
+    <p class="text" id="text"></p>
+    <div class="hint" id="hint">
+      <button type="button" id="btnPrev" aria-label="이전 대사">이전</button>
+      <span>화면을 누르거나 스페이스</span>
+      <button type="button" id="btnNext" aria-label="다음 대사">다음 ▸</button>
+    </div>
+  </section>
+
+  <!-- 끝 화면 -->
+  <section class="end" id="end" hidden>
+    <p class="end-line">당신의 대답은?</p>
+    <a class="btn primary" id="chat" href="../index.html">대화 이어 가기</a>
+    <div class="end-links">
+      <button type="button" class="btn" id="btnRestart">처음부터</button>
+      <a class="btn" href="webtoon.html">웹툰으로 보기</a>
+    </div>
+  </section>
+</div>
+
+<script src="scenes.js"></script>
+<script src="novel.js"></script>
+</body>
+</html>

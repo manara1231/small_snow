@@ -78,3 +78,28 @@ GitHub Pages에 올렸다면
   프로그램 없이 웹에서 바로 고칠 수도 있습니다.
   저장소에서 고칠 파일을 누르고 → 연필 모양(Edit) → 글 수정 → Commit changes.
   1~2분 뒤 사이트에 반영됩니다.
+
+
+7. 프롤로그 (웹툰 버전, 비주얼노벨 버전)
+----------------------------------------
+prologue 폴더 안에 있습니다.
+
+  scenes.js       프롤로그 대본. 장면, 그림, 대사가 모두 여기 있습니다.
+                  웹툰과 비주얼노벨이 이 파일 하나를 함께 읽으니,
+                  여기만 고치면 두 버전이 같이 바뀝니다.
+  webtoon.html    웹툰 버전 (세로로 내려 읽기)
+  novel.html      비주얼노벨 버전 (한 줄씩 넘기기)
+  webtoon.css, novel.css   각 버전의 모양
+  webtoon.js, novel.js     각 버전의 움직임 (고칠 일 거의 없음)
+
+그림 넣기
+  1) 그림 파일을 images 폴더에 넣습니다. (예: images/03-mirror.jpg)
+  2) scenes.js에서 해당 장면의 image: "" 를 image: "../images/03-mirror.jpg" 로 바꿉니다.
+  그림이 비어 있는 장면은 '그림 준비 중' 상자와 todo 설명이 대신 보입니다.
+
+대사 종류 (scenes.js 의 kind)
+  caption    날짜, 장소 같은 짧은 자막
+  narration  지문
+  say        대사 (who 에 말하는 사람)
+  think      소설의 속마음
+  sound      TV, 휴대폰, 멀리서 들리는 소리 (who 에 소리 나는 곳)

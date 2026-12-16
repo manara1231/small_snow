@@ -1,0 +1,108 @@
+// 프롤로그 비주얼노벨 버전: scenes.js 의 대본을 한 줄씩 넘깁니다.
+// ✏️ 글자 나오는 속도와 자동 진행 시간만 바로 아래에서 고치면 됩니다.
+{
+  const TYPE_MS = 34;          // 글자 하나가 나오는 시간 (작을수록 빠름)
+  const AUTO_WAIT_MS = 1400;   // 자동 진행 때 한 줄을 다 보여 준 뒤 기다리는 시간
+  const AUTO_PER_CHAR_MS = 45; // 자동 진행 때 글자 수만큼 더 기다리는 시간
+
+  const data = window.PROLOGUE;
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), box = $('box'), who = $('who'), text = $('text');
+  const picA = $('picA'), picB = $('picB'), blur = $('blur'), todo = $('todo');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 모든 장면의 줄을 한 줄로 펼침: [장면 번호, 줄]
+  const steps = [];
+  (data?.scenes || []).forEach((s, si) => (s.lines?.length ? s.lines : [{ kind: 'narration', text: '' }]).forEach(l => steps.push([si, l])));
+
+  let i = -1, shownScene = -1, typing = null, full = '', auto = false, autoTimer = null, front = picA;
+
+  function showScene(si) {
+    if (si === shownScene) return;
+    shownScene = si;
+    const s = data.scenes[si];
+    $('sceneName').textContent = s.title || '';
+    $('count').textContent = `${si + 1} / ${data.scenes.length}`;
+    if (s.image) {
+      todo.hidden = true;
+      const back = front === picA ? picB : picA;
+      back.onload = () => { back.classList.add('on'); front.classList.remove('on'); front = back; };
+      back.alt = s.alt || '';
+      back.src = s.image;
+      blur.style.backgroundImage = `url("${s.image}")`;
+    } else {
+      picA.classList.remove('on'); picB.classList.remove('on');
+      blur.style.backgroundImage = 'none';
+      $('todoTitle').textContent = `그림 준비 중 · ${s.title || ''}`;
+      $('todoText').textContent = s.todo || '';
+      todo.hidden = false;
+    }
+  }
+
+  function render(line) {
+    box.className = `box k-${line.kind || 'narration'}`;
+    const name = line.kind === 'think' ? '소설 (속마음)' : (line.who || '');
+    who.textContent = name;
+    full = line.kind === 'think' ? `(${line.text})` : line.text;
+    clearInterval(typing); typing = null;
+    if (reduce) { text.textContent = full; afterLine(); return; }
+    let n = 0; text.textContent = '';
+    typing = setInterval(() => {
+      n++; text.textContent = full.slice(0, n);
+      if (n >= full.length) { clearInterval(typing); typing = null; afterLine(); }
+    }, TYPE_MS);
+  }
+
+  function afterLine() {
+    text.insertAdjacentHTML('beforeend', '<span class="caret">▾</span>');
+    $('btnPrev').disabled = i <= 0;
+    if (auto) { clearTimeout(autoTimer); autoTimer = setTimeout(next, AUTO_WAIT_MS + full.length * AUTO_PER_CHAR_MS); }
+  }
+
+  function go(k) {
+    if (k < 0) return;
+    if (k >= steps.length) { finish(); return; }
+    i = k;
+    $('end').hidden = true;
+    const [si, line] = steps[i];
+    showScene(si);
+    render(line);
+  }
+
+  function next() {
+    clearTimeout(autoTimer);
+    if (typing) { clearInterval(typing); typing = null; text.textContent = full; afterLine(); return; }
+    go(i + 1);
+  }
+  function prev() { clearTimeout(autoTimer); go(i - 1); }
+
+  function finish() {
+    clearTimeout(autoTimer); setAuto(false);
+    $('end').hidden = false;
+  }
+  function setAuto(on) {
+    auto = on; $('btnAuto').setAttribute('aria-pressed', String(on));
+    $('btnAuto').textContent = on ? '자동 ■' : '자동';
+    if (on && !typing) next();
+  }
+
+  stage.addEventListener('click', e => {
+    if (e.target.closest('a, button, .end, .bar')) return;
+    next();
+  });
+  $('btnNext').addEventListener('click', next);
+  $('btnPrev').addEventListener('click', prev);
+  $('btnAuto').addEventListener('click', () => setAuto(!auto));
+  $('btnRestart').addEventListener('click', () => { shownScene = -1; go(0); });
+  document.addEventListener('keydown', e => {
+    if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); if ($('end').hidden) next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  });
+
+  const chat = $('chat');
+  if (data?.chatUrl) { chat.href = data.chatUrl; chat.target = '_blank'; chat.rel = 'noopener'; }
+  else { chat.textContent = '대화 공개 예정'; chat.classList.add('soon'); chat.removeAttribute('href'); chat.setAttribute('aria-disabled', 'true'); }
+
+  if (!steps.length) { text.textContent = '대본(scenes.js)을 읽지 못했습니다. 쉼표나 따옴표가 빠지지 않았는지 확인해 주세요.'; }
+  else go(0);
+}
