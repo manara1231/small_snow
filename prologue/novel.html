@@ -25,21 +25,23 @@
     <a class="back" href="../index.html">← 소개로</a>
     <span class="where"><span id="sceneName"></span> <span class="count" id="count"></span></span>
     <nav class="tools">
-      <button type="button" id="btnAuto" aria-pressed="false">자동</button>
       <a href="webtoon.html">웹툰으로</a>
     </nav>
   </header>
 
-  <!-- 대사 상자 -->
+  <!-- 대사 상자: 그림 아래쪽에 겹쳐 놓임 -->
   <section class="box" id="box" aria-live="polite">
-    <div class="who" id="who"></div>
-    <p class="text" id="text"></p>
-    <div class="hint" id="hint">
-      <button type="button" id="btnPrev" aria-label="이전 대사">이전</button>
-      <span>화면을 누르거나 스페이스</span>
-      <button type="button" id="btnNext" aria-label="다음 대사">다음 ▸</button>
+    <div class="box-inner">
+      <div class="controls">
+        <button type="button" id="btnPrev" title="이전 대사 (←)">이전</button>
+        <button type="button" id="btnAuto" aria-pressed="false" title="자동 진행">자동</button>
+        <button type="button" id="btnHide" title="글자 숨기고 그림 보기 (H)">숨기기</button>
+      </div>
+      <div class="who" id="who"></div>
+      <p class="text" id="text"></p>
     </div>
   </section>
+  <p class="clean-hint" id="cleanHint">화면을 누르면 글자가 다시 나타납니다</p>
 
   <!-- 끝 화면 -->
   <section class="end" id="end" hidden>

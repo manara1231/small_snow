@@ -1,4 +1,4 @@
-// 프롤로그 비주얼노벨 버전: scenes.js 의 대본을 한 줄씩 넘깁니다.
+// 프롤로그 비주얼노벨 버전: scenes.js 의 대본을 한 줄씩 넘깁니다. (웹툰 버전과는 따로 움직입니다)
 // ✏️ 글자 나오는 속도와 자동 진행 시간만 바로 아래에서 고치면 됩니다.
 {
   const TYPE_MS = 34;          // 글자 하나가 나오는 시간 (작을수록 빠름)
@@ -15,7 +15,7 @@
   const steps = [];
   (data?.scenes || []).forEach((s, si) => (s.lines?.length ? s.lines : [{ kind: 'narration', text: '' }]).forEach(l => steps.push([si, l])));
 
-  let i = -1, shownScene = -1, typing = null, full = '', auto = false, autoTimer = null, front = picA;
+  let i = -1, shownScene = -1, typing = null, full = '', auto = false, autoTimer = null, front = picA, clean = false;
 
   function showScene(si) {
     if (si === shownScene) return;
@@ -56,7 +56,7 @@
   function afterLine() {
     text.insertAdjacentHTML('beforeend', '<span class="caret">▾</span>');
     $('btnPrev').disabled = i <= 0;
-    if (auto) { clearTimeout(autoTimer); autoTimer = setTimeout(next, AUTO_WAIT_MS + full.length * AUTO_PER_CHAR_MS); }
+    if (auto && !clean) { clearTimeout(autoTimer); autoTimer = setTimeout(next, AUTO_WAIT_MS + full.length * AUTO_PER_CHAR_MS); }
   }
 
   function go(k) {
@@ -86,17 +86,27 @@
     if (on && !typing) next();
   }
 
+  // 글자 숨기기: 그림만 보기. 숨긴 상태에서는 화면을 누르거나 아무 키나 누르면 다시 나타남
+  function setClean(on) {
+    clean = on; stage.classList.toggle('clean', on);
+    if (on) { clearTimeout(autoTimer); }
+    else if (auto && !typing) { autoTimer = setTimeout(next, AUTO_WAIT_MS); }
+  }
+
   stage.addEventListener('click', e => {
+    if (clean) { setClean(false); return; }
     if (e.target.closest('a, button, .end, .bar')) return;
     next();
   });
-  $('btnNext').addEventListener('click', next);
   $('btnPrev').addEventListener('click', prev);
   $('btnAuto').addEventListener('click', () => setAuto(!auto));
+  $('btnHide').addEventListener('click', e => { e.stopPropagation(); setClean(true); });
   $('btnRestart').addEventListener('click', () => { shownScene = -1; go(0); });
   document.addEventListener('keydown', e => {
+    if (clean) { e.preventDefault(); setClean(false); return; }
     if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); if ($('end').hidden) next(); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    else if (e.key === 'h' || e.key === 'H' || e.key === 'ㅗ') { e.preventDefault(); setClean(true); }
   });
 
   const chat = $('chat');
