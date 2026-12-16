@@ -25,6 +25,8 @@ p{margin:0}
 .side p{color:#b9c7d6;font-size:15px}
 .cta{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:14px 22px;min-height:48px;border-radius:999px;background:#eef3f8;color:#0e1620;font-weight:700;text-decoration:none;border:0;font:700 16px "Noto Sans KR",sans-serif}
 .cta:hover{background:#fff}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.actions .cta{margin-top:0}
 .cta:focus-visible{outline:3px solid var(--heat);outline-offset:3px}
 .cta.soon{background:transparent;color:#eef3f8;border:1px solid #4a5b6e;cursor:default}
 .hero{display:block;width:100%;height:clamp(320px,62vw,760px);object-fit:cover;object-position:50% 38%;background:#cfd8e2}
@@ -73,3 +75,4 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:860px){.top .wrap,.demo,.world{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fun{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:480px){.actions{gap:8px}.actions .cta,.actions .ghost{padding:10px 14px;font-size:15px}}
