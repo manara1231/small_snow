@@ -54,8 +54,9 @@ window.PROLOGUE = {
       image: "../images/03-brushing.jpg",
       alt: "욕실 거울에 비친 소설의 하관. 양치를 하는 그녀 앞에서 작은 선풍기가 얼음팩 너머로 찬 바람을 보내고, 턱에서 목으로 땀이 흘러내린다.",
       lines: [
-        { kind: "narration", text: "선풍기 앞에 얼음팩까지 두었는데도." },
-        { kind: "think", text: "…땀이 나네." }
+        { kind: "narration", text: "선풍기 앞에 얼음팩까지 두었는데도, 땀이 흘렀다." },
+        { kind: "narration", text: "거울에 손바닥을 댔다. 서리가 피는가 싶더니, 금세 물이 되어 흘러내렸다." },
+        { kind: "think", text: "…작년까지는, 이걸로 됐는데." }
       ]
     },
     {
