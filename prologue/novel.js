@@ -53,6 +53,23 @@
     }, TYPE_MS);
   }
 
+  // 대사 칸 높이 고정: 화면 너비에서 가장 긴 대사가 차지하는 높이로 맞춤 (줄 수가 바뀌어도 상자가 들썩이지 않게)
+  function fitBox() {
+    const say = $('say'), keepClass = box.className, keepHTML = text.innerHTML;
+    say.style.height = 'auto';
+    let h = 0;
+    steps.forEach(([, l]) => {
+      box.className = `box k-${l.kind || 'narration'}`;
+      text.textContent = (l.kind === 'think' ? `(${l.text})` : l.text) + ' ▾';
+      h = Math.max(h, text.offsetHeight);
+    });
+    box.className = keepClass; text.innerHTML = keepHTML;
+    say.style.height = h ? h + 'px' : '';
+  }
+  let fitTimer;
+  addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitBox, 80); });
+  document.fonts?.ready.then(fitBox);
+
   function afterLine() {
     text.insertAdjacentHTML('beforeend', '<span class="caret">▾</span>');
     $('btnPrev').disabled = i <= 0;
@@ -114,5 +131,5 @@
   else { chat.textContent = '대화 공개 예정'; chat.classList.add('soon'); chat.removeAttribute('href'); chat.setAttribute('aria-disabled', 'true'); }
 
   if (!steps.length) { text.textContent = '대본(scenes.js)을 읽지 못했습니다. 쉼표나 따옴표가 빠지지 않았는지 확인해 주세요.'; }
-  else go(0);
+  else { fitBox(); go(0); }
 }
