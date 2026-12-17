@@ -1,15 +1,28 @@
 // 프롤로그 비주얼노벨 버전: scenes.js 의 대본을 한 줄씩 넘깁니다. (웹툰 버전과는 따로 움직입니다)
-// ✏️ 글자 나오는 속도와 자동 진행 시간만 바로 아래에서 고치면 됩니다.
+// ✏️ 글자 나오는 속도, 자동 진행 시간, 속도 버튼의 배속 단계는 바로 아래에서 고치면 됩니다.
 {
   const TYPE_MS = 34;          // 글자 하나가 나오는 시간 (작을수록 빠름)
   const AUTO_WAIT_MS = 1400;   // 자동 진행 때 한 줄을 다 보여 준 뒤 기다리는 시간
   const AUTO_PER_CHAR_MS = 45; // 자동 진행 때 글자 수만큼 더 기다리는 시간
+  const SPEEDS = [1, 2, 3, 4, 0]; // [속도] 버튼이 차례로 바꾸는 배속. 0 은 '즉시'(한 번에 다 보여 줌)
 
   const data = window.PROLOGUE;
   const $ = id => document.getElementById(id);
   const stage = $('stage'), box = $('box'), who = $('who'), text = $('text');
   const picA = $('picA'), picB = $('picB'), blur = $('blur'), todo = $('todo');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 글자 속도: 고른 값은 이 브라우저에 기억해 둠
+  let speed = 1;
+  try { const v = localStorage.getItem('soseol-vn-speed'); if (v !== null && SPEEDS.includes(Number(v))) speed = Number(v); } catch (e) {}
+  function showSpeed() { $('btnSpeed').textContent = speed ? `속도 x${speed}` : '속도 즉시'; }
+  function cycleSpeed() {
+    speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
+    try { localStorage.setItem('soseol-vn-speed', String(speed)); } catch (e) {}
+    showSpeed();
+    if (typing && !speed) { clearInterval(typing); typing = null; text.textContent = full; afterLine(); }
+    else if (typing) restartTyping();
+  }
 
   // 모든 장면의 줄을 한 줄로 펼침: [장면 번호, 줄]
   const steps = [];
@@ -45,12 +58,18 @@
     who.textContent = name;
     full = line.kind === 'think' ? `(${line.text})` : line.text;
     clearInterval(typing); typing = null;
-    if (reduce) { text.textContent = full; afterLine(); return; }
-    let n = 0; text.textContent = '';
+    if (reduce || !speed) { text.textContent = full; afterLine(); return; }
+    typed = 0; text.textContent = '';
+    restartTyping();
+  }
+
+  let typed = 0;
+  function restartTyping() {
+    clearInterval(typing);
     typing = setInterval(() => {
-      n++; text.textContent = full.slice(0, n);
-      if (n >= full.length) { clearInterval(typing); typing = null; afterLine(); }
-    }, TYPE_MS);
+      typed++; text.textContent = full.slice(0, typed);
+      if (typed >= full.length) { clearInterval(typing); typing = null; afterLine(); }
+    }, TYPE_MS / speed);
   }
 
   // 대사 칸 높이 고정: 화면 너비에서 가장 긴 대사가 차지하는 높이로 맞춤 (줄 수가 바뀌어도 상자가 들썩이지 않게)
@@ -117,12 +136,15 @@
   });
   $('btnPrev').addEventListener('click', prev);
   $('btnAuto').addEventListener('click', () => setAuto(!auto));
+  $('btnSpeed').addEventListener('click', cycleSpeed);
+  showSpeed();
   $('btnHide').addEventListener('click', e => { e.stopPropagation(); setClean(true); });
   $('btnRestart').addEventListener('click', () => { shownScene = -1; go(0); });
   document.addEventListener('keydown', e => {
     if (clean) { e.preventDefault(); setClean(false); return; }
     if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); if ($('end').hidden) next(); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    else if (e.key === 's' || e.key === 'S' || e.key === 'ㄴ') { e.preventDefault(); cycleSpeed(); }
     else if (e.key === 'h' || e.key === 'H' || e.key === 'ㅗ') { e.preventDefault(); setClean(true); }
   });
 
