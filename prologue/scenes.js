@@ -103,15 +103,7 @@ window.PROLOGUE = {
       alt: "카페 창가에서 반팔 차림의 사람들과 햇빛 속 크리스마스트리를 바라보는 소설. 손끝에서 희미한 냉기가 피어오른다.",
       lines: [
         { kind: "say", who: "동료", text: "오늘 아이스만 나가겠다. 얼음 넉넉히." },
-        { kind: "say", who: "소설", text: "네." }
-      ]
-    },
-    {
-      title: "점심 무렵",
-      image: "../images/07-cafe-work.jpg",
-      alt: "딸기 케이크 접시와 포크를 든 소설. 옆의 작업대에는 검은 텀블러가 놓여 있다.",
-      lines: [
-        { kind: "narration", text: "점심이 지나도록, 따뜻한 음료 주문은 한 잔도 없었다." },
+        { kind: "say", who: "소설", text: "네." },
         { kind: "think", text: "올겨울까지만." }
       ]
     },
@@ -133,14 +125,6 @@ window.PROLOGUE = {
       ]
     },
     {
-      title: "텀블러를 보며",
-      image: "../images/10-look.jpg",
-      alt: "고개를 숙여 텀블러를 내려다보는 소설의 옆얼굴.",
-      lines: [
-        { kind: "narration", text: "검은 텀블러. 몇 계절째, 같은 텀블러." }
-      ]
-    },
-    {
       title: "계산대",
       image: "../images/11-pos.jpg",
       alt: "카페 포스기 화면. 아이스 아메리카노가 선택되어 있고, '텀블러 사용' 버튼 옆에 \"'그' 손님만 사용\"이라고 적힌 노란 메모지가 붙어 있다.",
@@ -149,11 +133,28 @@ window.PROLOGUE = {
       ]
     },
     {
+      title: "케이크",
+      image: "../images/07-cafe-work.jpg",
+      alt: "딸기 케이크 접시와 포크를 든 소설. 옆의 작업대에는 손님의 검은 텀블러가 놓여 있다.",
+      lines: [
+        { kind: "narration", text: "함께 주문한 딸기 케이크를 접시에 옮겼다." }
+      ]
+    },
+    {
+      title: "텀블러를 보며",
+      image: "../images/10-look.jpg",
+      alt: "고개를 숙여 텀블러를 내려다보는 소설의 옆얼굴.",
+      lines: [
+        { kind: "narration", text: "텀블러에 얼음을 채우다, 손이 멈췄다." },
+        { kind: "narration", text: "검은 텀블러. 몇 계절째, 같은 텀블러." },
+        { kind: "think", text: "빨대는 필요 없다고 하겠지. 오늘도 남기지 않을 거고." }
+      ]
+    },
+    {
       title: "의미",
       image: "../images/12-question.jpg",
       alt: "얼음이 든 아이스 아메리카노를 텀블러에 담아 두 손으로 내미는 소설. 낮은 눈빛으로 손님을 바라본다.",
       lines: [
-        { kind: "think", text: "빨대는 필요 없다고 하겠지. 오늘도 남기지 않을 거고." },
         { kind: "say", who: "소설", text: "…텀블러." },
         { kind: "say", who: "소설", text: "의미 있다고 생각해요?" }
       ]
