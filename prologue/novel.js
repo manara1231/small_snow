@@ -140,6 +140,27 @@
   showSpeed();
   $('btnHide').addEventListener('click', e => { e.stopPropagation(); setClean(true); });
   $('btnRestart').addEventListener('click', () => { shownScene = -1; go(0); });
+  // 마우스 휠: 내리면 다음, 올리면 이전 (터치패드처럼 잘게 여러 번 오는 경우를 모아서 한 번으로 침)
+  const WHEEL_GAP_MS = 280;  // 한 번 넘긴 뒤 다음 휠을 받기까지 쉬는 시간
+  let wheelSum = 0, wheelLock = 0;
+  stage.addEventListener('wheel', e => {
+    e.preventDefault();
+    if (clean) { setClean(false); return; }
+    const now = performance.now();
+    const dy = e.deltaMode ? e.deltaY * 40 : e.deltaY;
+    if (now < wheelLock) {
+      // 터치패드의 잔떨림(작은 값이 계속 들어옴)은 멈출 때까지 기다림. 마우스 휠 한 칸(큰 값)은 그대로 둠
+      if (Math.abs(dy) < 50) wheelLock = Math.max(wheelLock, now + 150);
+      return;
+    }
+    wheelSum += dy;
+    if (Math.abs(wheelSum) < 40) return;
+    const down = wheelSum > 0;
+    wheelSum = 0; wheelLock = now + WHEEL_GAP_MS;
+    if (down) { if ($('end').hidden) next(); }
+    else { if (!$('end').hidden) $('end').hidden = true; prev(); }
+  }, { passive: false });
+
   document.addEventListener('keydown', e => {
     if (clean) { e.preventDefault(); setClean(false); return; }
     if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); if ($('end').hidden) next(); }
