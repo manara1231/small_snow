@@ -81,6 +81,8 @@ window.PROLOGUE = {
       alt: "얼굴은 보이지 않고, 베이지색 니트 목도리를 목에 두르는 소설의 손과 목덜미.",
       lines: [
         { kind: "think", text: "스무 번째 소설이네." },
+        { kind: "think", text: "대한(大寒), 소한(小寒), 동지(冬至), 대설(大雪)..." },
+        { kind: "think", text: "다들 떠나갔는데, 나는 왜 아직도..." },
         { kind: "narration", text: "고리에 걸린 목도리를 한참 바라보다, 결국 목에 둘렀다." }
       ]
     },
@@ -91,9 +93,9 @@ window.PROLOGUE = {
       lines: [
         { kind: "narration", text: "횡단보도 앞, 신호가 길었다. 옆에 선 아이가, 문 닫은 가게 유리창의 포스터를 가리켰다." },
         { kind: "sound", who: "아이", text: "아빠, 눈이 뭐야?" },
-        { kind: "sound", who: "아빠", text: "으응, 추운 날 비 대신 하얀 눈송이가 내리는 거야. 그럼 좀 더 포근해져." },
-        { kind: "sound", who: "아이", text: "흐응? 밖은 맨날 더운데 어떻게 추워?" },
-        { kind: "sound", who: "아이", text: "…포근한 건 더운 거랑 다른 거야?" },
+        { kind: "sound", who: "아빠", text: "추운 날 비 대신 하얀 송이가 내리는 거야. 그럼 좀 더 포근해져." },
+        { kind: "sound", who: "아이", text: "흐-응? 밖은 맨날 더운데 어떻게 추워?" },
+        { kind: "sound", who: "아이", text: "...포근한 건 더운 거랑 다른 거야?" },
         { kind: "narration", text: "신호가 바뀌었다. 아빠의 대답을 듣기 전에, 길을 건넜다." }
       ]
     },
