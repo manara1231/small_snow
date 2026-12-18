@@ -105,8 +105,8 @@ window.PROLOGUE = {
       image: "../soseol-hero.jpg",
       alt: "카페 창가에서 반팔 차림의 사람들과 햇빛 속 크리스마스트리를 바라보는 소설. 손끝에서 희미한 냉기가 피어오른다.",
       lines: [
-        { kind: "say", who: "동료", text: "오늘 아이스만 나가겠다. 얼음 넉넉히." },
-        { kind: "say", who: "소설", text: "네." },
+        { kind: "say", who: "직원", text: "사장님, 오늘도 아이스만 나가겠어요." },
+        { kind: "say", who: "소설", text: "얼음 넉넉히요." },
         { kind: "think", text: "올겨울까지만." }
       ]
     },
