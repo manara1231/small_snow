@@ -83,7 +83,7 @@ window.PROLOGUE = {
       lines: [
         { kind: "think", text: "스무 번째 소설이네." },
         { kind: "think", text: "대한(大寒), 소한(小寒), 동지(冬至), 대설(大雪)..." },
-        { kind: "think", text: "다들 떠나갔는데, 나는 왜 아직도..." },
+        { kind: "think", text: "다들 돌아오지 않는데, 나는 왜 아직도..." },
         { kind: "narration", text: "고리에 걸린 목도리를 한참 바라보다, 결국 목에 둘렀다." }
       ]
     },
