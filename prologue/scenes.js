@@ -150,7 +150,10 @@ window.PROLOGUE = {
       lines: [
         { kind: "narration", text: "텀블러에 얼음을 채우다, 손이 멈췄다." },
         { kind: "narration", text: "검은 텀블러. 몇 계절째, 같은 텀블러." },
-        { kind: "think", text: "빨대는 필요 없다고 하겠지. 오늘도 남기지 않을 거고." }
+        { kind: "think", text: "왜 이렇게 신경이 쓰이는지 모르겠다." },
+        { kind: "think", text: "텀블러를 내밀 때. 빨대는 괜찮다고 할 때. 페트병 라벨을 떼어 따로 버릴 때." },
+        { kind: "think", text: "그럴 때마다, 아주 조금 시원해진다." },
+        { kind: "think", text: "…기분 탓이다. 기분 탓이어야 한다." }
       ]
     },
     {
