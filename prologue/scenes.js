@@ -36,7 +36,7 @@ window.PROLOGUE = {
       dark: true,
       image: "",
       lines: [
-        { kind: "echo", text: "그렇게 남아 있을 가치가 있겠소?" }
+        { kind: "echo", text: "돌아올 수 있을지 모르겠다. 아니, 돌아올 마음이 들지 모르겠다." }
       ]
     },
     {
@@ -93,7 +93,7 @@ window.PROLOGUE = {
       alt: "얼굴은 보이지 않고, 베이지색 니트 목도리를 목에 두르는 소설의 손과 목덜미.",
       lines: [
         { kind: "think", text: "스무 번째 소설이네." },
-        { kind: "echo", text: "돌아올 수 있을지 모르겠소. 아니, 돌아올 마음이 들지 모르겠소." },
+        { kind: "echo", text: "그렇게 남아 있을 가치가 있겠소?" },
         { kind: "think", text: "대한(大寒), 소한(小寒), 동지(冬至), 대설(大雪)..." },
         { kind: "think", text: "다들 돌아오지 않는데, 나는 왜 아직도..." },
         { kind: "narration", text: "고리에 걸린 목도리를 한참 바라보다, 결국 목에 둘렀다." }
