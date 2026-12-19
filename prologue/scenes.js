@@ -80,7 +80,7 @@ window.PROLOGUE = {
     },
     {
       title: "오늘의 날씨",
-      image: "../images/05-weathercaster.jpg",
+      image: "../images/05-weathercaster.webp",
       alt: "11월 22일 날씨를 전하는 기상캐스터. 전국이 주황색으로 물든 지도에 26도에서 27도의 기온, '절기 소설, 첫눈이 온다는 날', '이상 고온 11월 기록 경신'.",
       lines: [
         { kind: "sound", who: "기상캐스터", text: "11월 22일, 오늘은 절기상 작은 눈이 내린다는 '소설'인데요." },
