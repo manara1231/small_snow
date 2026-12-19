@@ -62,12 +62,21 @@ window.PROLOGUE = {
       ]
     },
     {
+      title: "서리",
+      image: "../images/15-frost-hand.jpg",
+      alt: "욕실 거울에 손바닥을 댄 소설의 손. 손을 중심으로 고사리 잎 같은 서리 결정이 빛을 내며 번지고, 둘레로 얼음 가루가 반짝인다.",
+      lines: [
+        { kind: "narration", text: "거울에 손바닥을 댔다." },
+        { kind: "narration", text: "서리가 피는가 싶더니," }
+      ]
+    },
+    {
       title: "양치",
       image: "../images/03-brushing.jpg",
       alt: "욕실 거울에 비친 소설의 하관. 양치를 하는 그녀 앞에서 작은 선풍기가 얼음팩 너머로 찬 바람을 보내고, 귀 옆으로 땀방울이 맺혀 있다. 물방울이 맺힌 거울 한쪽에는 손을 댔던 자리의 서리가 녹아 흘러내리고 있다.",
       lines: [
+        { kind: "narration", text: "금세 물이 되어 흘러내렸다." },
         { kind: "narration", text: "선풍기 앞에 얼음팩까지 두었는데도, 땀이 흘렀다." },
-        { kind: "narration", text: "거울에 손바닥을 댔다. 서리가 피는가 싶더니, 금세 물이 되어 흘러내렸다." },
         { kind: "echo", text: "그 몸으로 얼마나 버티겠소." },
         { kind: "think", text: "…작년까지는, 이걸로 됐는데." }
       ]
