@@ -185,6 +185,9 @@
   if (data?.chatUrl) { chat.href = data.chatUrl; chat.target = '_blank'; chat.rel = 'noopener'; }
   else { chat.textContent = '대화 공개 예정'; chat.classList.add('soon'); chat.removeAttribute('href'); chat.setAttribute('aria-disabled', 'true'); }
 
+  // 개발용 장면 목록(dev-scenes.js)이 쓰는 연결. 공개 때 그 파일을 지우면 이 줄은 아무 일도 하지 않습니다.
+  window.__vnDev = { go: k => { clearTimeout(autoTimer); go(k); }, current: () => i };
+
   if (!steps.length) { text.textContent = '대본(scenes.js)을 읽지 못했습니다. 쉼표나 따옴표가 빠지지 않았는지 확인해 주세요.'; }
   else { fitBox(); go(0); }
 }

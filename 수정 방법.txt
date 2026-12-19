@@ -103,3 +103,10 @@ prologue 폴더 안에 있습니다.
   say        대사 (who 에 말하는 사람)
   think      소설의 속마음
   sound      TV, 휴대폰, 멀리서 들리는 소리 (who 에 소리 나는 곳)
+
+8. 개발용 장면 목록 (비주얼노벨)
+   - 비주얼노벨 화면에서 ` 키(숫자 1 왼쪽)를 누르면 오른쪽에 장면 목록이 열립니다. 다시 누르면 닫힙니다.
+     주소 끝에 ?dev 를 붙여 열어도 됩니다. (예: .../prologue/novel.html?dev)
+   - 장면을 누르면 그 장면의 첫 줄로 바로 갑니다.
+   - 공개할 때 지우는 법: prologue/novel.html 에서 dev-scenes.js 가 적힌 줄(과 바로 위 설명 줄)을 지우고,
+     prologue/dev-scenes.js 파일을 지우면 끝입니다.
