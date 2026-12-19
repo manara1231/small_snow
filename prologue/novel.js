@@ -60,7 +60,7 @@
   function shown(l) {
     if (l.kind === 'think') return `(${l.text})`;
     if (l.kind === 'echo') return `“${l.text}”`;
-    return l.text;
+    return l.text || '';            // "pause": 글 없이 그림만
   }
 
   function render(line) {
@@ -113,6 +113,7 @@
     $('end').hidden = true;
     const [si, line] = steps[i];
     showScene(si);
+    stage.classList.toggle('blackout', !!line.dark);   // 그 줄만 검은 화면
     render(line);
   }
 

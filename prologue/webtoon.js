@@ -20,6 +20,7 @@
         const me = l.who === '소설' ? ' me' : '';
         return `<div class="say${me}">${who}<span class="txt">${t}</span></div>`;
       }
+      case 'pause': return '';               // 비주얼노벨에서 글 없이 그림만 보여 주는 자리
       default: return `<p class="narration">${t}</p>`;
     }
   }

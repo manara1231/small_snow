@@ -13,7 +13,9 @@ a{color:inherit}
 
 /* 배경: 같은 그림을 흐리게 깔아 빈 곳을 채움 */
 .blur{position:absolute;inset:-40px;background:#0b1119 center/cover no-repeat;filter:blur(28px) brightness(.42) saturate(.8);transition:background-image .6s}
-.view{position:absolute;inset:0}
+.view{position:absolute;inset:0;transition:opacity .7s ease}
+.blur{transition:background-image .6s,opacity .7s ease}
+.stage.blackout .view,.stage.blackout .blur{opacity:0}   /* dark: true 인 줄에서는 그림을 가리고 검은 화면 */
 .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s ease}
 .pic.on{opacity:1}
 .todo{position:absolute;inset:12px max(16px,4vw);display:grid;place-content:center;gap:10px;text-align:center;padding:24px;background:repeating-linear-gradient(135deg,rgba(17,26,38,.9) 0 14px,rgba(15,23,34,.9) 14px 28px);border:1px dashed #3a5372}
