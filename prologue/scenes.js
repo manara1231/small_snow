@@ -168,6 +168,14 @@ window.PROLOGUE = {
       ]
     },
     {
+      title: "머뭇거림",
+      image: "../images/14-hesitate.jpg",
+      alt: "소설의 입술과 하관을 가까이 잡은 그림. 위아래가 어둡게 가라앉고, 살짝 열린 입술에 빛이 모인다.",
+      lines: [
+        { kind: "narration", text: "컵을 내밀기 전, 입술이 잠깐 달싹였다." }
+      ]
+    },
+    {
       title: "의미",
       image: "../images/12-question.jpg",
       alt: "얼음이 든 아이스 아메리카노를 텀블러에 담아 두 손으로 내미는 소설. 낮은 눈빛으로 손님을 바라본다.",
