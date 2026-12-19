@@ -36,7 +36,11 @@
     const s = data.scenes[si];
     $('sceneName').textContent = s.title || '';
     $('count').textContent = `${si + 1} / ${data.scenes.length}`;
-    if (s.image) {
+    if (s.dark) {                      // 그림 없는 검은 화면
+      picA.classList.remove('on'); picB.classList.remove('on');
+      blur.style.backgroundImage = 'none';
+      todo.hidden = true;
+    } else if (s.image) {
       todo.hidden = true;
       const back = front === picA ? picB : picA;
       back.onload = () => { back.classList.add('on'); front.classList.remove('on'); front = back; };
@@ -52,11 +56,18 @@
     }
   }
 
+  // 화면에 보이는 글: 속마음은 괄호, 옛 목소리는 따옴표
+  function shown(l) {
+    if (l.kind === 'think') return `(${l.text})`;
+    if (l.kind === 'echo') return `“${l.text}”`;
+    return l.text;
+  }
+
   function render(line) {
     box.className = `box k-${line.kind || 'narration'}`;
     const name = line.kind === 'think' ? '소설 (속마음)' : (line.who || '');
     who.textContent = name;
-    full = line.kind === 'think' ? `(${line.text})` : line.text;
+    full = shown(line);
     clearInterval(typing); typing = null;
     if (reduce || !speed) { text.textContent = full; afterLine(); return; }
     typed = 0; text.textContent = '';
@@ -79,7 +90,7 @@
     let h = 0;
     steps.forEach(([, l]) => {
       box.className = `box k-${l.kind || 'narration'}`;
-      text.textContent = (l.kind === 'think' ? `(${l.text})` : l.text) + ' ▾';
+      text.textContent = shown(l) + ' ▾';
       h = Math.max(h, text.offsetHeight);
     });
     box.className = keepClass; text.innerHTML = keepHTML;

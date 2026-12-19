@@ -39,6 +39,7 @@ a{color:inherit}
 .k-think .text{color:#b4d4ff}
 .k-sound .text{color:#dbe4ee}
 .k-sound .who{color:#bccad8}
+.k-echo .text{color:#a9c2dc;letter-spacing:.02em;text-shadow:0 0 14px rgba(140,192,255,.35),0 1px 4px rgba(0,0,0,.7)}
 .k-caption .text{display:inline-block;min-height:0;border:1px solid #3a5372;background:rgba(15,26,40,.85);padding:4px 12px}
 .controls{position:absolute;right:0;top:-54px;display:flex;gap:8px}
 .controls button{min-height:40px;padding:6px 16px;border-radius:999px;background:rgba(10,16,26,.55);border:1px solid rgba(140,192,255,.25);color:#c9d6e3;font-size:var(--ui);backdrop-filter:blur(4px)}

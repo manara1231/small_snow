@@ -10,6 +10,7 @@
     switch (l.kind) {
       case 'caption': return `<p class="caption">${t}</p>`;
       case 'narration': return `<p class="narration">${t}</p>`;
+      case 'echo': return `<p class="echo">“${t}”</p>`;
       case 'think': return `<div class="think"><span class="txt">(${t})</span></div>`;
       case 'sound': {
         const far = /아이|아빠|엄마|행인|멀리/.test(l.who || '') ? ' far' : '';
@@ -28,6 +29,7 @@
   } else {
     document.getElementById('bookTitle').textContent = data.title || '프롤로그';
     strip.innerHTML = data.scenes.map((s, i) => {
+      if (s.dark) return `<section class="scene dark" id="scene-${i + 1}"><div class="lines">${(s.lines || []).map(lineHtml).join('')}</div></section>`;
       const pic = s.image
         ? `<img class="panel" src="${esc(s.image)}" alt="${esc(s.alt || '')}" loading="${i < 2 ? 'eager' : 'lazy'}">`
         : `<div class="todo" role="img" aria-label="그림 준비 중"><b>그림 준비 중 · ${esc(s.title || '')}</b><span>${esc(s.todo || '')}</span></div>`;

@@ -8,6 +8,7 @@
 //   todo  : 그림이 없을 때 대신 보여 줄 설명
 //   alt   : 그림 설명 (화면에 안 보이는 글. 시각장애인용 읽어 주기에 쓰임)
 //   lines : 그 장면의 글 목록
+//   dark  : true 로 두면 그림 없이 검은 화면 (image 는 비워 둠)
 //
 // 글 한 줄 = { kind: "종류", who: "말하는 사람", text: "내용" }
 //   kind 종류
@@ -16,6 +17,7 @@
 //     "say"       대사 (who 필수)
 //     "think"     소설의 속마음, 혼잣말
 //     "sound"     TV, 휴대폰, 멀리서 들리는 소리 (who 에 소리 나는 곳)
+//     "echo"      소설이 떠올리는 옛 목소리 (who 없이, 따옴표는 화면이 알아서 붙임)
 //
 // 지킬 것: 큰따옴표 " " 는 지우지 말고 그 안의 글만 바꿉니다.
 //          글 안에 큰따옴표를 쓰려면 \" 로 적습니다.
@@ -29,6 +31,14 @@ window.PROLOGUE = {
   chatUrl: "",
 
   scenes: [
+    {
+      title: "",
+      dark: true,
+      image: "",
+      lines: [
+        { kind: "echo", text: "그렇게 남아 있을 가치가 있겠소?" }
+      ]
+    },
     {
       title: "11월 22일",
       image: "../images/01-crosswalk.jpg",
@@ -56,6 +66,7 @@ window.PROLOGUE = {
       lines: [
         { kind: "narration", text: "선풍기 앞에 얼음팩까지 두었는데도, 땀이 흘렀다." },
         { kind: "narration", text: "거울에 손바닥을 댔다. 서리가 피는가 싶더니, 금세 물이 되어 흘러내렸다." },
+        { kind: "echo", text: "그 몸으로 얼마나 버티겠소." },
         { kind: "think", text: "…작년까지는, 이걸로 됐는데." }
       ]
     },
@@ -82,6 +93,7 @@ window.PROLOGUE = {
       alt: "얼굴은 보이지 않고, 베이지색 니트 목도리를 목에 두르는 소설의 손과 목덜미.",
       lines: [
         { kind: "think", text: "스무 번째 소설이네." },
+        { kind: "echo", text: "돌아올 수 있을지 모르겠소. 아니, 돌아올 마음이 들지 모르겠소." },
         { kind: "think", text: "대한(大寒), 소한(小寒), 동지(冬至), 대설(大雪)..." },
         { kind: "think", text: "다들 돌아오지 않는데, 나는 왜 아직도..." },
         { kind: "narration", text: "고리에 걸린 목도리를 한참 바라보다, 결국 목에 둘렀다." }
