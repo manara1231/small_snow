@@ -65,7 +65,7 @@
 
   function render(line) {
     box.className = `box k-${line.kind || 'narration'}`;
-    const name = line.kind === 'think' ? '소설 (속마음)' : (line.who || '');
+    const name = line.kind === 'think' ? '소설' : line.kind === 'echo' ? '???' : (line.who || '');
     who.textContent = name;
     full = shown(line);
     clearInterval(typing); typing = null;
