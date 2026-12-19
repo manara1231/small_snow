@@ -71,11 +71,18 @@ window.PROLOGUE = {
       ]
     },
     {
+      title: "녹아내림",
+      image: "../images/16-frost-melt.jpg",
+      alt: "손을 뗀 거울. 손이 있던 자리만 손 모양으로 비어 젖어 있고, 둘레의 서리가 물이 되어 흘러내린다.",
+      lines: [
+        { kind: "narration", text: "금세 물이 되어 흘러내렸다." }
+      ]
+    },
+    {
       title: "양치",
       image: "../images/03-brushing.jpg",
       alt: "욕실 거울에 비친 소설의 하관. 양치를 하는 그녀 앞에서 작은 선풍기가 얼음팩 너머로 찬 바람을 보내고, 귀 옆으로 땀방울이 맺혀 있다. 물방울이 맺힌 거울 한쪽에는 손을 댔던 자리의 서리가 녹아 흘러내리고 있다.",
       lines: [
-        { kind: "narration", text: "금세 물이 되어 흘러내렸다." },
         { kind: "narration", text: "선풍기 앞에 얼음팩까지 두었는데도, 땀이 흘렀다." },
         { kind: "echo", text: "그 몸으로 얼마나 버티겠소." },
         { kind: "think", text: "…작년까지는, 이걸로 됐는데." }
