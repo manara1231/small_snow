@@ -94,12 +94,12 @@ window.PROLOGUE =
               },
               {
                 kind: "say",
-                who: "학생 3",
+                who: "학생 1",
                 text: "근데 캐럴들은 왜 맨날 '화이트' '화이트' 이러냐?",
               },
               {
                 kind: "say",
-                who: "학생 4",
+                who: "학생 2",
                 text: "바다 파도가 하얗다는 거 아냐?",
               },
             ],
@@ -120,7 +120,7 @@ window.PROLOGUE =
               {
                 kind: "sound",
                 who: "뉴스 앵커",
-                text: "오늘 서울의 낮 기온은 27도까지 오르며, 11월 하순 관측 이래 가장 높은 기록을 다시 썼습니다.",
+                text: "어제 서울의 낮 기온은 27도까지 오르며, 11월 하순 관측 이래 가장 높은 기록을 다시 썼습니다.",
               },
               {
                 kind: "sound",
@@ -154,7 +154,7 @@ window.PROLOGUE =
             [
               {
                 kind: "narration",
-                text: "거울에 손바닥을 대자, '쩌적', 하는 소리가 나며 물기가 얼어붙는다.",
+                text: "거울에 손바닥을 대자, '쩌적', 하는 소리가 나며 물기가 얼어붙었다.",
               },
               {
                 kind: "sound",
@@ -178,7 +178,7 @@ window.PROLOGUE =
               },
               {
                 kind: "think",
-                text: "…금새 녹아버리네.",
+                text: "…금세 녹아버리네.",
               },
             ],
         },
@@ -192,19 +192,19 @@ window.PROLOGUE =
             [
               {
                 kind: "think",
-                text: "…작년까지는 훨씬 더 잘 얼었는데.",
-              },
-              {
-                kind: "echo",
-                text: "그 몸으로 얼마나 버티겠소.",
+                text: "작년까지는 더 잘 얼었는데.",
               },
               {
                 kind: "narration",
                 text: "선풍기 앞에 얼음팩까지 두었는데도, 땀이 흘렀다.",
               },
               {
+                kind: "echo",
+                text: "그 몸으로 얼마나 버티겠소.",
+              },
+              {
                 kind: "think",
-                text: "…점점 더 더워져.",
+                text: "…그러게나 말이오.",
               },
             ],
         },
@@ -218,7 +218,23 @@ window.PROLOGUE =
             [
               {
                 kind: "narration",
-                text: "머리를 묶고 나니, 출근 준비는 거의 끝나 있었다.",
+                text: "에어컨 희망 온도가 18도로 맞춰진 방 안으로 돌아오자, 조금 숨이 트인다.",
+              },
+              {
+                kind: "narration",
+                text: "머리를 묶으며 출근 준비를 마무리한다.",
+              },
+              {
+                kind: "narration",
+                text: "20년 째 길이는 그대로이건만, 신선력이 줄어듦과 동시에 새하얗던 머리도 검게 물들어간다.",
+              },
+              {
+                kind: "narration",
+                text: "'투톤 머리 색 가지고 트집잡는 사람 없어서 좋긴 하네.'",
+              },
+              {
+                kind: "narration",
+                text: "카페를 차리며 맨 처음 든 생각이었다.",
               },
             ],
         },
@@ -281,22 +297,22 @@ window.PROLOGUE =
                 text: "횡단보도 앞, 신호가 길었다. 옆에 선 아이가, 문 닫은 가게 유리창의 포스터를 가리켰다.",
               },
               {
-                kind: "sound",
+                kind: "say",
                 who: "아이",
                 text: "아빠, 눈이 뭐야?",
               },
               {
-                kind: "sound",
+                kind: "say",
                 who: "아빠",
                 text: "추운 날 비 대신 하얀 송이가 내리는 거야. 그럼 좀 더 포근해져.",
               },
               {
-                kind: "sound",
+                kind: "say",
                 who: "아이",
                 text: "흐-응? 밖은 맨날 더운데 어떻게 추워?",
               },
               {
-                kind: "sound",
+                kind: "say",
                 who: "아이",
                 text: "⋯포근한 건 더운 거랑 다른 거야?",
               },
