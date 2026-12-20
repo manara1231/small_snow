@@ -14,7 +14,7 @@
       case 'think': return `<div class="think"><span class="txt">(${t})</span></div>`;
       case 'sound': {
         const far = /아이|아빠|엄마|행인|멀리/.test(l.who || '') ? ' far' : '';
-        return `<div class="sound${far}">${who}<span class="txt">『${t}』</span></div>`;
+        return `<div class="sound${far}">${who}<span class="txt">『${t.trim()}』</span></div>`;
       }
       case 'say': {
         const me = l.who === '소설' ? ' me' : '';

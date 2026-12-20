@@ -60,6 +60,7 @@
   function shown(l) {
     if (l.kind === 'think') return `(${l.text})`;
     if (l.kind === 'echo') return `“${l.text}”`;
+    if (l.kind === 'sound') return `『${l.text.trim()}』`;   // TV, 휴대폰, 스피커 같은 소리
     return l.text || '';            // "pause": 글 없이 그림만
   }
 
