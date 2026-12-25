@@ -36,7 +36,7 @@
     const s = data.scenes[si];
     $('sceneName').textContent = s.title || '';
     $('count').textContent = `${si + 1} / ${data.scenes.length}`;
-    if (s.dark) {                      // 그림 없는 검은 화면
+    if (s.dark || s.rest) {            // 그림 없는 검은 화면 (rest: 쉬어 가는 장면)
       picA.classList.remove('on'); picB.classList.remove('on');
       blur.style.backgroundImage = 'none';
       todo.hidden = true;

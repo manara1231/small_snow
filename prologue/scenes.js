@@ -9,6 +9,7 @@
 //   alt   : 그림 설명 (화면에 안 보이는 글. 시각장애인용 읽어 주기에 쓰임)
 //   lines : 그 장면의 글 목록
 //   dark  : true 로 두면 그림 없이 검은 화면 (image 는 비워 둠)
+//   rest  : true 로 두면 쉬어 가는 장면. 비주얼노벨은 검은 화면, 웹툰은 검은 띠 없이 여백만
 //
 // 글 한 줄 = { kind: "종류", who: "말하는 사람", text: "내용" }
 //   kind 종류
@@ -393,6 +394,13 @@ window.PROLOGUE =
         { kind: "narration", text: "떨리는 손을 앞치마 뒤로 감췄다." },
         { kind: "say", who: "소설", text: "…그러게요." },
         { kind: "think", text: "올겨울까지만." },
+      ],
+    },
+    {
+      title: "딸랑",
+      rest: true,
+      lines: [
+        { kind: "sound", text: "딸랑—" },
       ],
     },
         {

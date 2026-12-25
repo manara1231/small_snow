@@ -33,6 +33,9 @@ a{color:inherit}
 .echo{font-family:"Gowun Batang",serif;font-size:19px;text-align:center;color:#d2c4ee;letter-spacing:.02em;text-shadow:0 0 14px rgba(190,160,255,.35);padding:6px 0;margin:0}
 .scene.dark{background:#000;padding:clamp(120px,30vh,260px) 0}
 .scene.dark .lines{padding-top:0}
+.scene.rest{padding:clamp(56px,12vh,120px) 0}   /* 쉬어 가는 장면: 그림 없이 여백만 */
+.scene.rest .lines{padding-top:0}
+.scene.rest .sound{margin-inline:auto;justify-items:center}
 .say,.sound,.think{max-width:86%;display:grid;gap:4px}
 .who{font-size:12px;font-weight:700;color:var(--soft);padding-left:4px}
 .say .txt{background:var(--bubble);color:var(--bubble-ink);border-radius:18px;padding:12px 16px;font-size:17px;position:relative}

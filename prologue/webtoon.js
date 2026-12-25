@@ -30,6 +30,7 @@
   } else {
     document.getElementById('bookTitle').textContent = data.title || '프롤로그';
     strip.innerHTML = data.scenes.map((s, i) => {
+      if (s.rest) return `<section class="scene rest" id="scene-${i + 1}"><div class="lines">${(s.lines || []).map(lineHtml).join('')}</div></section>`;
       if (s.dark) return `<section class="scene dark" id="scene-${i + 1}"><div class="lines">${(s.lines || []).map(lineHtml).join('')}</div></section>`;
       const pic = s.image
         ? `<img class="panel" src="${esc(s.image)}" alt="${esc(s.alt || '')}" loading="${i < 2 ? 'eager' : 'lazy'}">`
